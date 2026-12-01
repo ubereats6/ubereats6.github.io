@@ -32,7 +32,7 @@ async function loadTools() {
       throw new Error("No tools found");
     }
 
-    const cards = tools.map((item, index) => {
+    const cards = tools.filter((item) => item.hidden !== true).map((item, index) => {
       const article = document.createElement("article");
       const status = item.status === "coming-soon" ? "coming-soon" : "available";
       article.className = `useful-link-card tool-card${status === "coming-soon" ? " is-coming-soon" : ""}`;
