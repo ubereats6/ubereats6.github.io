@@ -12,22 +12,23 @@
   {
     "id": "02",
     "category": "ANIIMO TOOL",
-    "title": "伊莫對戰屬性推薦",
-    "description": "分別選擇對手的四隻伊莫，查看推薦的攻擊與應對屬性。",
-    "buttonText": "OPEN TOOL",
-    "url": "aniimo-counter/index.html",
-    "status": "available",
-    "newTab": false
-  },
-  {
-    "id": "03",
-    "category": "ANIIMO TOOL",
     "title": "伊莫搶蛋地圖辨識",
     "description": "上傳遊戲地圖截圖，比對目前可能的地圖編號，或提供新地圖。",
     "buttonText": "OPEN TOOL",
     "url": "egg-map/index.html",
     "status": "available",
     "newTab": false
+  },
+  {
+    "id": "03",
+    "category": "ANIIMO TOOL",
+    "title": "伊莫對戰屬性推薦",
+    "description": "分別選擇對手的四隻伊莫，查看推薦的攻擊與應對屬性。",
+    "buttonText": "OPEN TOOL",
+    "url": "aniimo-counter/index.html",
+    "status": "available",
+    "newTab": false
+    "hidden": true
   },
   {
     "id": "04",
@@ -38,5 +39,6 @@
     "url": "team-card/index.html",
     "status": "available",
     "newTab": false
+    "hidden": true
   }
 ]
