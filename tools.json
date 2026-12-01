@@ -27,7 +27,7 @@
     "buttonText": "OPEN TOOL",
     "url": "aniimo-counter/index.html",
     "status": "available",
-    "newTab": false
+    "newTab": false,
     "hidden": true
   },
   {
@@ -38,7 +38,7 @@
     "buttonText": "OPEN TOOL",
     "url": "team-card/index.html",
     "status": "available",
-    "newTab": false
+    "newTab": false,
     "hidden": true
   }
 ]
