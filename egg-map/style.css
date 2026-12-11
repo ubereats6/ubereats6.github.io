@@ -215,3 +215,5 @@
 .egg-door-preview{position:relative;height:clamp(260px,28vw,370px);background:#020914;border-radius:7px;overflow:hidden}
 .egg-door-card .egg-door-preview img{height:100%;width:100%;object-fit:contain}
 @media(max-width:650px){.egg-door-candidates{grid-template-columns:1fr}.egg-door-preview{height:260px}}
+
+.egg-marker-sizes{margin:12px 0;padding:12px;border:1px solid rgba(130,170,210,.3);border-radius:12px}.egg-marker-sizes summary{cursor:pointer;font-weight:700}.egg-size-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0}.egg-size-grid label{display:grid;gap:5px;min-width:0}.egg-size-grid label span{display:flex;align-items:center;gap:6px}.egg-size-grid img{width:24px;height:24px;object-fit:contain}.egg-size-grid output{margin-left:auto;font-variant-numeric:tabular-nums}.egg-size-grid input{width:100%;accent-color:#60a5fa}.egg-marker-sizes button{padding:6px 12px;border-radius:8px;cursor:pointer}.egg-marker-sizes p{font-size:.85rem;opacity:.8;margin:8px 0 0}

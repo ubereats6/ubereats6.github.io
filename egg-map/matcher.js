@@ -62,6 +62,28 @@
   const markerStatus = document.getElementById('markerStatus');
   const markerControls = [...document.querySelectorAll('[data-marker-toggle]')];
   const markerVisibility = {main:true, side:true, challenge:true, chest:true, key:true};
+  const sizeControls = [...document.querySelectorAll('[data-marker-size]')];
+  const sizeKey = 'aniimo.web.markerSizes.v1';
+  const markerSizes = Object.fromEntries(sizeControls.map(c=>[c.dataset.markerSize,100]));
+  try { const saved=JSON.parse(localStorage.getItem(sizeKey)||'{}'); for(const k of Object.keys(markerSizes)){const n=Number(saved[k]);if(Number.isFinite(n))markerSizes[k]=Math.max(50,Math.min(200,Math.round(n/10)*10));} } catch (_) {}
+  function syncSizes(layers) {
+    const types=new Set(layers?.groups.map(g=>g.type)||[]);
+    for(const c of sizeControls){const k=c.dataset.markerSize;c.value=markerSizes[k];c.disabled=!types.has(k);document.querySelector(`[data-size-output="${k}"]`).textContent=markerSizes[k]+'%';}
+    document.getElementById('markerSizeHint').textContent=layers&&!types.has('egg')?'此地圖的蛋已合成於底圖，暫不可調整；其他標記可調整。':'大小設定會自動儲存。';
+  }
+  function applySizes(){
+    for(const group of markerOverlay.querySelectorAll('[data-marker-type]')){
+      const scale=markerSizes[group.dataset.markerType]/100||1;
+      for(const el of group.querySelectorAll('image, .egg-portal-frame')){
+        if(!el.dataset.sizeBase)continue;
+        const [x,y,w,h]=JSON.parse(el.dataset.sizeBase),cx=x+w/2,cy=y+h/2;
+        el.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})${el.dataset.originalTransform?' '+el.dataset.originalTransform:''}`);
+      }
+    }
+  }
+  function saveSizes(){try{localStorage.setItem(sizeKey,JSON.stringify(markerSizes));}catch(_){}syncSizes(selectedMap&&markerLayers.get(selectedMap.id));applySizes();}
+  for(const c of sizeControls)c.addEventListener('input',()=>{markerSizes[c.dataset.markerSize]=Number(c.value);saveSizes();});
+  document.getElementById('resetMarkerSizes').addEventListener('click',()=>{for(const k of Object.keys(markerSizes))markerSizes[k]=100;saveSizes();});
   function updateMarkerVisibility() {
     for (const group of markerOverlay.querySelectorAll('[data-marker-type]')) {
       group.style.display = group.dataset.markerType === 'egg' || markerVisibility[group.dataset.markerType] ? '' : 'none';
@@ -90,6 +112,7 @@
     clearTimeout(doorAttentionTimer);
     const layers = markerLayers.get(map.id);
     markerOverlay.replaceChildren();
+    syncSizes(layers);
     for (const control of markerControls) control.disabled = !layers;
     viewerImage.src = layers ? map.cleanImage+'?v=tidal22-20261211-v1' : map.image;
     if (!layers) {
@@ -111,6 +134,7 @@
           if (key === 'href' && !/^marker-icons\/[a-z]+-[a-f0-9]+\.webp$/.test(value)) continue;
           element.setAttribute(key,value);
         }
+        if(item.tag==='image'){element.dataset.sizeBase=JSON.stringify(['x','y','width','height'].map(k=>Number(displayAttrs[k])));element.dataset.originalTransform=displayAttrs.transform||'';}
         if (item.text) element.textContent = item.text;
         group.append(element);
       }
@@ -125,6 +149,7 @@
           frame.classList.add('egg-portal-frame');
           frame.setAttribute('d',`M ${left} ${top+length} V ${top} H ${left+length} M ${right-length} ${top} H ${right} V ${top+length} M ${right} ${bottom-length} V ${bottom} H ${right-length} M ${left+length} ${bottom} H ${left} V ${bottom-length}`);
           frame.setAttribute('fill','none');frame.setAttribute('stroke-width','2');frame.setAttribute('stroke-linecap','round');
+          frame.dataset.sizeBase=JSON.stringify([Number(x),Number(y),Number(width),Number(height)]);
           group.append(frame);
         }
       }
@@ -133,6 +158,7 @@
     // Keep portal highlights above the other markers without moving their positions.
     for(const group of markerOverlay.querySelectorAll('.egg-portal-marker'))markerOverlay.append(group);
     updateMarkerVisibility();
+    applySizes();
     highlightDoors();
   }
   async function loadMarkerLayers() {
