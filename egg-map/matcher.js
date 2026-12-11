@@ -29,7 +29,7 @@
   const captureSelection = document.getElementById('captureSelection');
   const captureSelectCanvas = document.getElementById('captureSelectCanvas');
   const captureContext = captureSelectCanvas.getContext('2d');
-  const worker = new Worker('matcher-worker.js?v=23');
+  const worker = new Worker('matcher-worker.js?v=24');
   const mapViewport = document.querySelector('.egg-full-map');
   let zoom = 100;
   function setZoom(next, anchor = null) {
@@ -56,6 +56,7 @@
   document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + 25));
   setZoom(100);
   let maps = [], difficulty = '', requestId = 0, matching = false, capturing = false;
+  let tideType='all';
   let selectedMap = null, markerLayers = new Map(),doorDirection='all',doorLayersReady=false,doorRequestIds=null;
   const markerOverlay = document.getElementById('markerOverlay');
   const markerStatus = document.getElementById('markerStatus');
@@ -90,7 +91,7 @@
     const layers = markerLayers.get(map.id);
     markerOverlay.replaceChildren();
     for (const control of markerControls) control.disabled = !layers;
-    viewerImage.src = layers ? map.cleanImage+'?v=shared12-archive60-v2' : map.image;
+    viewerImage.src = layers ? map.cleanImage+'?v=tidal22-20261211-v1' : map.image;
     if (!layers) {
       markerStatus.textContent = '標記圖層尚未載入，目前顯示完整地圖。';
       return;
@@ -136,7 +137,7 @@
   }
   async function loadMarkerLayers() {
     try {
-      const response = await fetch('web-marker-layers.json?v=shared12-archive60-v2');
+      const response = await fetch('web-marker-layers.json?v=tidal22-20261211-v1');
       if (!response.ok) throw new Error('標記資料載入失敗');
       const data = await response.json();
       if (!Array.isArray(data.maps) || !data.maps.length) throw new Error('標記資料不完整');
@@ -158,23 +159,24 @@
     captureButton.disabled = !ready || capturing || !supportsCapture;
     analyze.disabled = !ready || !image || matching || capturing;
     document.querySelector('.egg-pick').classList.toggle('is-disabled', upload.disabled);
-    for (const radio of radios) radio.disabled = capturing;
-    for(const button of document.querySelectorAll('[data-door-direction]'))button.disabled=capturing||!ready||!doorLayersReady||!window.EggDoors.candidates(maps,markerLayers,difficulty,button.dataset.doorDirection).length;
+    for (const radio of [...radios,...document.querySelectorAll('[name=tideType]')]) radio.disabled = capturing;
+    for(const button of document.querySelectorAll('[data-door-direction]'))button.disabled=capturing||!ready||!doorLayersReady||!window.EggDoors.candidates(tideMaps(),markerLayers,difficulty,button.dataset.doorDirection).length;
     document.getElementById('doorUnknown').disabled=!ready||capturing;document.getElementById('doorRefine').disabled=!ready||!doorPool().length||capturing;
     if (difficulty) {
       const label = radios.find(radio => radio.value === difficulty).nextElementSibling.firstChild.textContent;
-      const count = maps.filter(map => window.EggDoors.matches(map,difficulty)).length;
+      const count = tideMaps().filter(map => window.EggDoors.matches(map,difficulty)).length;
       document.getElementById('difficultyHint').textContent = ready
         ? `已選擇${label}，只比對此難度的 ${count} 張地圖。`
         : '地圖資料尚未載入，請稍候或重新載入。';
     }
   }
   const doorLabels={N:'上方',NE:'右上',E:'右側',SE:'右下',S:'下方',SW:'左下',W:'左側',NW:'左上'};
-  function doorPool(){return window.EggDoors.candidates(maps,markerLayers,difficulty,doorDirection);}
+  function tideMaps(){return tideType==='all'?maps:maps.filter(m=>Boolean(m.hasTide)===(tideType==='tidal'));}
+  function doorPool(){return window.EggDoors.candidates(tideMaps(),markerLayers,difficulty,doorDirection);}
   function renderDoorChoices(){
     const ready=Boolean(difficulty&&maps.length),pool=doorPool();
     for(const button of document.querySelectorAll('[data-door-direction]')){
-      const dir=button.dataset.doorDirection,count=window.EggDoors.candidates(maps,markerLayers,difficulty,dir).length;
+      const dir=button.dataset.doorDirection,count=window.EggDoors.candidates(tideMaps(),markerLayers,difficulty,dir).length;
       button.disabled=!ready||!doorLayersReady||!count||capturing;
       button.setAttribute('aria-pressed',String(doorDirection===dir));button.querySelector('small').textContent=ready&&doorLayersReady?String(count):'—';
     }
@@ -234,7 +236,7 @@
     // Archived maps are website-only. Existing HUD uses separate chaos IDs.
     const sourceDifficulty=selectedCard?.classList.contains('egg-gallery-card') ? document.querySelector('#galleryFilters [aria-pressed="true"]')?.dataset.difficulty : difficulty;
     const hudId=map.difficulty==='nightmare'&&sourceDifficulty==='chaos'?id+1000:id;
-    hudLink.hidden = map.difficulty==='unused'; hudLink.href = `aniimo-egg-map://show/${hudId}`;
+    hudLink.hidden = map.difficulty==='unused'||map.hasTide===true; hudLink.href = `aniimo-egg-map://show/${hudId}`;
     viewer.hidden = false; setZoom(100);
     document.querySelector('.egg-full-map').scrollTo(0, 0);
     if (selectedCard?.classList.contains('egg-result')) outcome.scrollIntoView({behavior:'instant',block:'start'});
@@ -267,16 +269,17 @@
     renderGallery(button.dataset.difficulty);
   });
   for (const radio of radios) radio.addEventListener('change', () => {
-    difficulty = radio.value;doorDirection='all';doorRequestIds=null;clearMatch();renderDoorChoices();
+    difficulty = radio.value;tideType='all';document.getElementById('tideType').hidden=!['nightmare','chaos'].includes(difficulty);document.querySelectorAll('[name=tideType]').forEach(r=>r.checked=r.value==='all');doorDirection='all';doorRequestIds=null;clearMatch();renderDoorChoices();
     setStatus(image ? '難度已切換，請重新開始比對。' : '可以擷取地圖畫面或選擇截圖。');
   });
+  for(const radio of document.querySelectorAll('[name=tideType]'))radio.addEventListener('change',()=>{tideType=radio.value;chooseDoor('all');});
   async function loadMaps() {
     try {
-      const response = await fetch('web-maps.json?v=shared12-archive60-v2');
+      const response = await fetch('web-maps.json?v=tidal22-20261211-v1');
       if (!response.ok) throw new Error('地圖資料載入失敗');
       const data = await response.json(); maps = data.maps;
-      for(const map of maps)map.image += "?v=shared12-archive60-v2";
-      if (!Array.isArray(maps) || maps.length < 30) throw new Error('地圖資料不完整');
+      for(const map of maps)map.image += "?v=tidal22-20261211-v1";
+      if (!Array.isArray(maps) || maps.length < 42) throw new Error('地圖資料不完整');
       renderGallery(document.querySelector('#galleryFilters [aria-pressed="true"]').dataset.difficulty);
       syncControls();renderDoorChoices();
     } catch (error) {
