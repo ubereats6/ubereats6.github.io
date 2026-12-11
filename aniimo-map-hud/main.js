@@ -1,4 +1,4 @@
-const {app, BrowserWindow, Menu, Tray, nativeImage, globalShortcut, ipcMain, screen, desktopCapturer, session} = require('electron');
+const {app, BrowserWindow, Menu, Tray, nativeImage, globalShortcut, ipcMain, screen, desktopCapturer, session, dialog, shell} = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -52,6 +52,7 @@ if (gotLock) {
     createWindow();
     createTray();
     registerShortcuts();
+    require("./release-check").notify({app,dialog,shell});
     startupUpdate=checkDatabase().then(()=>{
       const updatedLaunchMap=mapFromArgs(process.argv);
       if(updatedLaunchMap)selectMap(updatedLaunchMap);
@@ -139,7 +140,7 @@ async function openMatcher() {
   if(quitting)return;
   if (workWin && !workWin.isDestroyed()) { workWin.webContents.send('restart-flow'); workWin.show(); workWin.focus(); return; }
   workWin = new BrowserWindow({
-    width:620,height:300,minWidth:560,minHeight:280,frame:false,
+    width:680,height:460,minWidth:560,minHeight:420,frame:false,
     title:'伊莫搶蛋地圖辨識',icon:path.join(__dirname,'icon.ico'),
     backgroundColor:'#071426',autoHideMenuBar:true,
     webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true}
@@ -262,8 +263,8 @@ ipcMain.on('stop-live-source',event=>{if(event.sender===workWin?.webContents)pen
 ipcMain.on('matcher-step',(event,step)=>{
   if(event.sender!==workWin?.webContents || !['mode','door','source','crop'].includes(step))return;
   const area=screen.getDisplayMatching(workWin.getBounds()).workArea;
-  const size=step==='mode'?{w:620,h:300}:step==='door'?{w:940,h:890}:step==='source'?{w:820,h:650}:{w:960,h:820};
-  workWin.setMinimumSize(Math.min(step==='door'?900:560,area.width-24),Math.min(step==='mode'?280:step==='door'?560:340,area.height-24));
+  const size=step==='mode'?{w:680,h:460}:step==='door'?{w:940,h:890}:step==='source'?{w:820,h:650}:{w:960,h:820};
+  workWin.setMinimumSize(Math.min(step==='door'?900:560,area.width-24),Math.min(step==='mode'?420:step==='door'?560:340,area.height-24));
   workWin.setSize(Math.min(size.w,area.width-24),Math.min(size.h,area.height-24));workWin.center();
 });
 ipcMain.on('choose-match', (event,id) => {

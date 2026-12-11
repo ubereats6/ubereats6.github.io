@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "version": "720267d61961e02247e13799",
+  "version": "0eb5b55188b00b9c97d730ef",
   "files": [
     {
       "path": "maps.json",
-      "bytes": 10875,
-      "sha256": "9b27889db22cdbb0884fd89e84d20ba18416dc77910324b1d667b2de9712532b"
+      "bytes": 12224,
+      "sha256": "b42176f53790e386ba9e71e603233a00fd72f2105f1dba90e255ebbc76d4c3f0"
     },
     {
       "path": "features.json",
-      "bytes": 44341,
-      "sha256": "0c55a04b922a08771e3e3126260329580022d46d732c4c205bc3066aff123672"
+      "bytes": 72928,
+      "sha256": "e0095139a69a515bf2ae7a318340025fd08263d4fc3706dee91007aeb4858942"
     },
     {
       "path": "marker-layers.json",
-      "bytes": 433104,
-      "sha256": "71e7cd8fef4ecef5aa1da94170da7b5b4fa4410a467443d6c6cfcc42435c8230"
+      "bytes": 263881,
+      "sha256": "e476a6017212bcdebfbde684c754c3e462ba3b4471ee1c5dc789fd0e512b964f"
     },
     {
       "path": "maps/easy/53.webp",
@@ -268,59 +268,9 @@
       "sha256": "9eb96577d082e0524fd11220d2518c47a393d9bc6705c64c7b6636d45f15cd04"
     },
     {
-      "path": "maps/chaos/31.webp",
-      "bytes": 46190,
-      "sha256": "3f3b6727497d3e1224a8ac8e9db2d00dd284ef679be0096a65c29694935d4ae3"
-    },
-    {
-      "path": "clean-maps/chaos/31.webp",
-      "bytes": 38842,
-      "sha256": "a3cfd815b9e8302444a2c6cc47e349effee8f008834cc061d164ee7794a6a369"
-    },
-    {
-      "path": "maps/chaos/33.webp",
-      "bytes": 54160,
-      "sha256": "5a8ff0a6d078e23813029f2c1c03a2b8a3ffbedd1d4efab31efd64b2afd7cbd2"
-    },
-    {
-      "path": "clean-maps/chaos/33.webp",
-      "bytes": 45468,
-      "sha256": "f089ec471c7924164d9e604baa1e43fb2fc05d1c47713e8f42e2a885d6e2f7d9"
-    },
-    {
-      "path": "maps/chaos/38.webp",
-      "bytes": 42788,
-      "sha256": "27f735710385419034258231378b6d0b8000df80bdfaa30673c89e6d371823aa"
-    },
-    {
-      "path": "clean-maps/chaos/38.webp",
-      "bytes": 35768,
-      "sha256": "cdfcd30b1f106597297c85ba2c7769163f77a89614e9ec2dfec921f9a065f857"
-    },
-    {
-      "path": "maps/chaos/61.webp",
-      "bytes": 41638,
-      "sha256": "87518368cbb59b635fb073a4f369c006ba9fc43ba1ffec28ec240c7f44973367"
-    },
-    {
-      "path": "clean-maps/chaos/61.webp",
-      "bytes": 31964,
-      "sha256": "31224f19e76e08b65b6db99ca69c6daab3a0e976618f3784a1010f6abd4a59df"
-    },
-    {
-      "path": "maps/chaos/62.webp",
-      "bytes": 45300,
-      "sha256": "dd280b67986e045b08a5216a7435a72610705eb4f13d2b14de82b1e3bb033958"
-    },
-    {
-      "path": "clean-maps/chaos/62.webp",
-      "bytes": 37824,
-      "sha256": "9eb96577d082e0524fd11220d2518c47a393d9bc6705c64c7b6636d45f15cd04"
-    },
-    {
-      "path": "marker-icons/key-1e8acf2f9748.webp",
-      "bytes": 3050,
-      "sha256": "2dd54cf2f9d58fac301f9f2f55d7227db7ccd8c1b3256b37f8abac0212fbedd2"
+      "path": "marker-icons/challenge-1b6bc7fc3809.webp",
+      "bytes": 8152,
+      "sha256": "3ed78d9cef039e57ce1b757363b73f10e8f8987ac9deca871aa74327237ff199"
     },
     {
       "path": "marker-icons/chest-ab5186075943.webp",
@@ -328,24 +278,19 @@
       "sha256": "cac3a2763b05a7071068f0406c0f200340a068cdd0909f33b97611668f88bb9e"
     },
     {
+      "path": "marker-icons/egg-5538f957ad6a.webp",
+      "bytes": 8460,
+      "sha256": "e432e2a6c4fea91684e97c746230321450a010aa4ef4d5ca43eb89dd86a61603"
+    },
+    {
       "path": "marker-icons/egg-685295943851.webp",
       "bytes": 20062,
       "sha256": "68529594385124bad02e760cbc87890f4b8838a3a8726cb9ef7c9a2806a69d35"
     },
     {
-      "path": "marker-icons/challenge-1b6bc7fc3809.webp",
-      "bytes": 8152,
-      "sha256": "3ed78d9cef039e57ce1b757363b73f10e8f8987ac9deca871aa74327237ff199"
-    },
-    {
-      "path": "marker-icons/side-1749d9c68c7a.webp",
-      "bytes": 20158,
-      "sha256": "1749d9c68c7a9247de8b00ca2136585caf8a879d994fc8770cfbe26527abdd9b"
-    },
-    {
-      "path": "marker-icons/main-2d4462552f65.webp",
-      "bytes": 22260,
-      "sha256": "2d4462552f65b34776fc613ea430a696674d2dca91763fffbeabb1cfb87a9db7"
+      "path": "marker-icons/key-1e8acf2f9748.webp",
+      "bytes": 3050,
+      "sha256": "2dd54cf2f9d58fac301f9f2f55d7227db7ccd8c1b3256b37f8abac0212fbedd2"
     },
     {
       "path": "marker-icons/key-a39191ef8700.webp",
@@ -356,6 +301,126 @@
       "path": "marker-icons/key-d56331c22188.webp",
       "bytes": 2980,
       "sha256": "fbad3659add89e376b394b769fce8fc55ca2f66102babd00218f5bf133d9e1e3"
+    },
+    {
+      "path": "marker-icons/main-2abed6d7020e.webp",
+      "bytes": 7752,
+      "sha256": "80e6cbcb3fd4a0c31762ba6a0e38480b02495695e58242266bb0f86b6200b17f"
+    },
+    {
+      "path": "marker-icons/main-2d4462552f65.webp",
+      "bytes": 22260,
+      "sha256": "2d4462552f65b34776fc613ea430a696674d2dca91763fffbeabb1cfb87a9db7"
+    },
+    {
+      "path": "marker-icons/side-1749d9c68c7a.webp",
+      "bytes": 20158,
+      "sha256": "1749d9c68c7a9247de8b00ca2136585caf8a879d994fc8770cfbe26527abdd9b"
+    },
+    {
+      "path": "marker-icons/side-42ab14750ad6.webp",
+      "bytes": 7280,
+      "sha256": "7861eafb8f2be42c5cba3afcc62b6870773f002d68f96b0be1f54d824711747a"
+    },
+    {
+      "path": "maps/nightmare/71.webp",
+      "bytes": 415406,
+      "sha256": "7ad0ef08ca9afb0573fefd1cecaadbd162395af1437a180ad9c185ebb14c77e3"
+    },
+    {
+      "path": "clean-maps/nightmare/71.webp",
+      "bytes": 379552,
+      "sha256": "35460460221529257887fc417074d9616c5a618021a6b4a73c607749690532f6"
+    },
+    {
+      "path": "maps/nightmare/72.webp",
+      "bytes": 437960,
+      "sha256": "1026a1e0972f4198a89626350990daaaea57149a72f80ebe781e387c3d6a2adb"
+    },
+    {
+      "path": "clean-maps/nightmare/72.webp",
+      "bytes": 407186,
+      "sha256": "bf8bc5c159a6157ce9c68bc821ebfa38b9bad83c13170764f9855a3387dded48"
+    },
+    {
+      "path": "maps/nightmare/73.webp",
+      "bytes": 418280,
+      "sha256": "5da91b0e882cf993dedb71e007d9d45febb7e0f9d76b8027132af44a178a1715"
+    },
+    {
+      "path": "clean-maps/nightmare/73.webp",
+      "bytes": 386294,
+      "sha256": "2a9e11d1a52a41fcb98d36317b950d4b15c2e279027c47e8a9ee0d32fd7856b5"
+    },
+    {
+      "path": "maps/nightmare/74.webp",
+      "bytes": 390038,
+      "sha256": "3c61b47af2111d485bb5fd744726d7a5dcee6ff9356eae5f4b5cd4b5982c6e93"
+    },
+    {
+      "path": "clean-maps/nightmare/74.webp",
+      "bytes": 357944,
+      "sha256": "1f60816cf1ac39a242c93d5379271fb4a52f3753cd0a55b917a7957ff047830e"
+    },
+    {
+      "path": "maps/nightmare/75.webp",
+      "bytes": 339538,
+      "sha256": "2853898315760693dad6457bc3ab51d992f5ea4ab933d6f2bd8462dd46396da6"
+    },
+    {
+      "path": "clean-maps/nightmare/75.webp",
+      "bytes": 311620,
+      "sha256": "a3a7d72c5b66506156b3128dcf033702f2756efbb19fb11c50dc278392c1abee"
+    },
+    {
+      "path": "maps/nightmare/76.webp",
+      "bytes": 337894,
+      "sha256": "9800e7ae198c952d58601117c8709c8e3746f8813b6e55407890c440e38bd958"
+    },
+    {
+      "path": "clean-maps/nightmare/76.webp",
+      "bytes": 309684,
+      "sha256": "c77c7a609119186720e5396884ac92293e20169c9316bc3786720c09377ee84b"
+    },
+    {
+      "path": "maps/nightmare/77.webp",
+      "bytes": 406030,
+      "sha256": "e9bb0ebd51364fcf6275f1f54f97c102915a3607a77cf1689f7d44dc85776b2f"
+    },
+    {
+      "path": "clean-maps/nightmare/77.webp",
+      "bytes": 374212,
+      "sha256": "9f9c69a8cb03c65fd0948457245fc790cc6a474db363985d5307c7a2af18cfcd"
+    },
+    {
+      "path": "maps/nightmare/78.webp",
+      "bytes": 352990,
+      "sha256": "701df2e9a58a7b7a9eb6df78a45fce8bb8053c215b6e6fabbe5954d7127ee1ea"
+    },
+    {
+      "path": "clean-maps/nightmare/78.webp",
+      "bytes": 325184,
+      "sha256": "6e341a43d7f346d032bd810664298c2abec1b51afb044ace2a2bf7419235fc4f"
+    },
+    {
+      "path": "maps/nightmare/79.webp",
+      "bytes": 336698,
+      "sha256": "c6f9842e1f6deabae44204b78a19ff1b49cb5ac0ad2a01bb7ef79df2367a815b"
+    },
+    {
+      "path": "clean-maps/nightmare/79.webp",
+      "bytes": 313346,
+      "sha256": "37872bfa038d1237fea09c56f5e5b0db971831f46be3b3c5bbeb17712b1b72a6"
+    },
+    {
+      "path": "maps/nightmare/80.webp",
+      "bytes": 427196,
+      "sha256": "8acf8d81a4e933736bb224285f1796a75cdf1092195f0cbe2c338ea9478d349a"
+    },
+    {
+      "path": "clean-maps/nightmare/80.webp",
+      "bytes": 403672,
+      "sha256": "2c90517a6567607adc8c69cddf603c37fda3479cd0afa8f3baee419525624be3"
     }
   ]
 }

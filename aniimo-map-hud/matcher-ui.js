@@ -1,4 +1,8 @@
 let portalAssetBase="";
+let category="all", categoryConfig=window.HudCategories.defaults;
+function categoryPool(){return window.HudCategories.filter([...maps.values()],difficulty,category,categoryConfig);}
+function renderCategories(){const root=$("categoryChoices");root.replaceChildren(...categoryConfig.map(c=>{const b=document.createElement("button");b.type="button";b.className="category-card";b.setAttribute("aria-pressed",String(category===c.id));const t=document.createElement("strong");t.textContent=c.label;const n=document.createElement("small");const count=window.HudCategories.filter([...maps.values()],difficulty,c.id,categoryConfig).length;n.textContent=count+" 張地圖";b.disabled=!difficulty||!count;b.append(t,n);b.onclick=()=>{category=c.id;doorDirection="all";clearResults();renderCategories();};return b;}));}
+
 const $=id=>document.getElementById(id);
 const canvas=$('preview'),ctx=canvas.getContext('2d'),viewport=$('cropViewport');
 const video=$('captureVideo'),frameCanvas=document.createElement('canvas'),frameContext=frameCanvas.getContext('2d');
@@ -24,15 +28,15 @@ function showStep(next){
  for(const name of ['mode','door','source','crop'])$(name+'Step').hidden=next!==name;
  $('stepLabel').textContent='找地圖 / '+({mode:'選擇難度',door:'選擇藍門方向',source:'選擷取來源',crop:'框選比對'}[next]);window.mapHud.matcherStep(next);controls();
 }
-function chooseMode(value){if(difficulty===value)return;difficulty=value;doorDirection='all';clearResults();modes.forEach(input=>input.checked=input.value===value);say('確認難度後，按「下一步」。');}
+function chooseMode(value){if(difficulty===value)return;difficulty=value;category='all';doorDirection='all';renderCategories();clearResults();modes.forEach(input=>input.checked=input.value===value);say('確認難度後，按「下一步」。');}
 modes.forEach(input=>input.addEventListener('change',()=>{window.mapHud.setDifficulty(input.value);chooseMode(input.value);}));
 window.mapHud.onRestart(()=>{clearResults();showStep('mode');say('請先確認這次搶蛋難度。');});
 window.mapHud.onState(state=>{if(state.difficulty&&modes.some(input=>input.value===state.difficulty))chooseMode(state.difficulty);});
-window.mapHud.getDatabase().then(data=>{portalAssetBase=data.assetBase;const centerIcon=data.layers.maps.flatMap(m=>m.groups).find(g=>g.type==="main")?.elements.find(e=>e.tag==="image");if(centerIcon)document.querySelector(".door-center img").src=new URL(centerIcon.attrs.href,portalAssetBase).href;doorLayers=new Map(data.layers.maps.map(m=>[m.id,m]));maps=new Map(data.manifest.maps.map(m=>[m.id,m]));databaseFeatures=data.features;for(const input of modes){const label=input.nextElementSibling?.querySelector('small');if(label)label.textContent=maps.size?`${data.manifest.maps.filter(m=>m.difficulty===input.value).length} 張地圖`:'';}controls();}).catch(()=>say('地圖資料載入失敗，請完整解壓縮下載包。'));
-function doorPool(){return window.EggDoors.candidates([...maps.values()],doorLayers,difficulty,doorDirection);}
+window.mapHud.getDatabase().then(data=>{portalAssetBase=data.assetBase;const centerIcon=data.layers.maps.flatMap(m=>m.groups).find(g=>g.type==="main")?.elements.find(e=>e.tag==="image");if(centerIcon)document.querySelector(".door-center img").src=new URL(centerIcon.attrs.href,portalAssetBase).href;doorLayers=new Map(data.layers.maps.map(m=>[m.id,m]));maps=new Map(data.manifest.maps.map(m=>[m.id,m]));databaseFeatures=data.features;categoryConfig=window.HudCategories.config(data.manifest.uiCategories);renderCategories();for(const input of modes){const label=input.nextElementSibling?.querySelector('small');if(label)label.textContent=maps.size?`${data.manifest.maps.filter(m=>m.difficulty===input.value).length} 張地圖`:'';}controls();}).catch(()=>say('地圖資料載入失敗，請完整解壓縮下載包。'));
+function doorPool(){return window.EggDoors.candidates(categoryPool(),doorLayers,difficulty,doorDirection);}
 function renderDoors(){
  const pool=doorPool();
- for(const dir of ['NW','N','NE','W','E','SW','S','SE']){const button=$('door'+dir),count=window.EggDoors.candidates([...maps.values()],doorLayers,difficulty,dir).length;button.disabled=!count||busy;button.setAttribute('aria-pressed',String(doorDirection===dir));$('doorCount'+dir).textContent=String(count);}
+ for(const dir of ['NW','N','NE','W','E','SW','S','SE']){const button=$('door'+dir),count=window.EggDoors.candidates(categoryPool(),doorLayers,difficulty,dir).length;button.disabled=!count||busy;button.setAttribute('aria-pressed',String(doorDirection===dir));$('doorCount'+dir).textContent=String(count);}
  $('doorUnknown').setAttribute('aria-pressed',String(doorDirection==='all'));$('doorCapture').disabled=!pool.length||busy;
  $('doorStatus').textContent=`${pool.length} 張候選`;
  $('doorChoices').replaceChildren(...pool.map(map=>{
@@ -213,3 +217,5 @@ showStep('mode');controls();
 
 $('minimizeMatcher').addEventListener('click',()=>window.mapHud.minimizeMatcher());
 $('closeMatcher').addEventListener('click',()=>window.mapHud.closeMatcher());
+
+renderCategories();
