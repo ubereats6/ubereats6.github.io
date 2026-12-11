@@ -1,0 +1,28 @@
+name: Build HUD v22 Test EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [hud-v22-test]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/hud-v22-test'
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: aniimo-map-hud
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build portable EXE
+        run: npx electron-builder --win portable --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AniimoEggMapHUD-v22-test
+          path: aniimo-map-hud/dist/AniimoEggMapHUD-Portable-v0.22.0.exe
+          if-no-files-found: error
