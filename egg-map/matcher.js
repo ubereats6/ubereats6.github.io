@@ -236,7 +236,7 @@
     // Archived maps are website-only. Existing HUD uses separate chaos IDs.
     const sourceDifficulty=selectedCard?.classList.contains('egg-gallery-card') ? document.querySelector('#galleryFilters [aria-pressed="true"]')?.dataset.difficulty : difficulty;
     const hudId=map.difficulty==='nightmare'&&sourceDifficulty==='chaos'?id+1000:id;
-    hudLink.hidden = map.difficulty==='unused'||map.hasTide===true; hudLink.href = `aniimo-egg-map://show/${hudId}`;
+    hudLink.hidden = map.difficulty==='unused'; hudLink.href = `aniimo-egg-map://show/${hudId}`;
     viewer.hidden = false; setZoom(100);
     document.querySelector('.egg-full-map').scrollTo(0, 0);
     if (selectedCard?.classList.contains('egg-result')) outcome.scrollIntoView({behavior:'instant',block:'start'});
