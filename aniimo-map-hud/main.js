@@ -1,6 +1,12 @@
-const {app, BrowserWindow, Menu, Tray, nativeImage, globalShortcut, ipcMain, screen, desktopCapturer, session, dialog, shell} = require('electron');
+const {app, BrowserWindow, Menu, Tray, nativeImage, globalShortcut, ipcMain, screen, desktopCapturer, session, dialog} = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
+const logPath = path.join(process.env.LOCALAPPDATA || require('node:os').tmpdir(), 'AniimoHUD-v22.1-startup.log');
+function log(message) { try { fs.appendFileSync(logPath, new Date().toISOString()+' '+String(message)+'\n'); } catch (_) {} }
+function startupError(error) { log(error?.stack || error); try { dialog.showErrorBox('HUD v22.1 啟動失敗', String(error?.message || error)+'\n\nLog: '+logPath); } catch (_) {} app.quit(); }
+log('Main process started: '+app.getVersion());
+process.on('uncaughtException', startupError);
+process.on('unhandledRejection', startupError);
 
 let manifest = require('./maps.json');
 const {Database}=require('./database');
@@ -27,14 +33,10 @@ function mapFromArgs(args) {
 // The app receives only a numeric map ID. It never accepts an arbitrary URL.
 const firstMap = mapFromArgs(process.argv);
 const gotLock = app.requestSingleInstanceLock();
-if (!gotLock) app.quit();
+if (!gotLock) { log("Another HUD instance holds the lock"); app.quit(); }
 
 if (gotLock) {
-  if (process.defaultApp) {
-    if (process.argv[1]) app.setAsDefaultProtocolClient(SCHEME, process.execPath, [path.resolve(process.argv[1])]);
-  } else {
-    app.setAsDefaultProtocolClient(SCHEME);
-  }
+  // Test build: leave the stable v21 URL protocol registration unchanged.
 
   app.on('second-instance', async (_event, commandLine) => {
     const id = mapFromArgs(commandLine);
@@ -43,21 +45,26 @@ if (gotLock) {
   });
 
   app.whenReady().then(() => {
+    log('Electron ready');
     settingsPath = path.join(app.getPath('userData'), 'map-hud-settings.json');
+    log("Validating local database");
     database=new Database(__dirname,path.join(app.getPath('userData'),'map-database'));
     activeDatabase=database.current;refreshManifest(activeDatabase);
+    log("Database ready: "+activeDatabase.version);
     loadSettings();
     const launchMap=mapFromArgs(process.argv);if (launchMap) {state.mapId=launchMap;state.difficulty=mapIndex.get(launchMap).difficulty;}
     installDisplayCapture();
+    log("Creating overlay");
     createWindow();
+    log("Creating tray");
     createTray();
     registerShortcuts();
-    require("./release-check").notify({app,dialog,shell});
+    log("Shortcuts registered");
     startupUpdate=checkDatabase().then(()=>{
       const updatedLaunchMap=mapFromArgs(process.argv);
       if(updatedLaunchMap)selectMap(updatedLaunchMap);
     });
-  });
+  }).catch(startupError);
 
   app.on('activate', () => { if (win && !win.isDestroyed()) { win.show(); setLocked(false); } });
   app.on('window-all-closed', () => {}); // Tray keeps the HUD available.
@@ -110,9 +117,14 @@ function createWindow() {
   win.setAlwaysOnTop(true,'screen-saver');
   win.webContents.setWindowOpenHandler(() => ({action:'deny'}));
   win.webContents.on('will-navigate', event => event.preventDefault());
-  win.webContents.on('did-finish-load', sendState);
-  win.loadFile(path.join(__dirname,'overlay.html'));
-  win.once('ready-to-show', () => { win.showInactive(); setLocked(state.locked); });
+  let shown=false;
+  const reveal=()=>{if(shown||!win||win.isDestroyed())return;shown=true;log('Showing overlay');win.showInactive();setLocked(state.locked);};
+  win.webContents.on('did-finish-load', ()=>{log('Overlay loaded');sendState();reveal();});
+  win.webContents.on('did-fail-load', (_e,code,desc,url,isMain)=>{if(isMain)log('Overlay load failed: '+code+' '+desc);});
+  win.webContents.on('render-process-gone', (_e,details)=>startupError(Error('Overlay renderer: '+details.reason)));
+  win.once('ready-to-show', reveal);
+  win.loadFile(path.join(__dirname,'overlay.html')).catch(startupError);
+  setTimeout(()=>{if(!shown){log('Overlay show timeout');reveal();}},5000);
   win.on('blur', stopResize);
   win.on('hide', stopResize);
   win.on('closed', stopResize);
