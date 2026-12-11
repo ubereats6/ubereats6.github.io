@@ -12,7 +12,7 @@ function validateIndex(index){
 }
 function readDirectory(dir,index){
  validateIndex(index);
- for(const f of index.files){const b=sync.readFileSync(path.join(dir,f.path));if(b.length!==f.bytes||digest(b)!==f.sha256)throw Error('地圖檔案驗證失敗');if(f.path.endsWith('.webp')&&(b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'))throw Error('地圖圖片格式錯誤');}
+ for(const f of index.files){const b=sync.readFileSync(path.join(dir,f.path));if(b.length!==f.bytes||digest(b)!==f.sha256)throw Error(`地圖檔案驗證失敗: ${f.path}; bytes=${b.length}/${f.bytes}; SHA256=${digest(b)}/${f.sha256}`);if(f.path.endsWith('.webp')&&(b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'))throw Error('地圖圖片格式錯誤');}
  const manifest=JSON.parse(sync.readFileSync(path.join(dir,'maps.json'))),features=JSON.parse(sync.readFileSync(path.join(dir,'features.json'))),layers=JSON.parse(sync.readFileSync(path.join(dir,'marker-layers.json')));
  const levels=['easy','hard','nightmare','chaos'],files=new Set(index.files.map(f=>f.path));
  if(!Array.isArray(manifest.maps)||!manifest.maps.length||manifest.maps.length>5000||!Array.isArray(manifest.difficulties)||manifest.difficulties.length!==4||new Set(manifest.difficulties.map(d=>d.id)).size!==4||!manifest.difficulties.every(d=>levels.includes(d.id))||!Array.isArray(features)||!Array.isArray(layers.maps))throw Error('地圖資料結構錯誤');
