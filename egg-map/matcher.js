@@ -69,7 +69,7 @@
   function syncSizes(layers) {
     const types=new Set(layers?.groups.map(g=>g.type)||[]);
     for(const c of sizeControls){const k=c.dataset.markerSize;c.value=markerSizes[k];c.disabled=!types.has(k);document.querySelector(`[data-size-output="${k}"]`).textContent=markerSizes[k]+'%';}
-    document.getElementById('markerSizeHint').textContent=layers&&!types.has('egg')?'此地圖的蛋已合成於底圖，暫不可調整；其他標記可調整。':'大小設定會自動儲存。';
+    document.getElementById('markerSizeHint').textContent=layers&&!types.has('egg')?'此地圖沒有獨立蛋標記。':'大小設定會自動儲存。';
   }
   function applySizes(){
     for(const group of markerOverlay.querySelectorAll('[data-marker-type]')){
@@ -114,7 +114,7 @@
     markerOverlay.replaceChildren();
     syncSizes(layers);
     for (const control of markerControls) control.disabled = !layers;
-    viewerImage.src = layers ? map.cleanImage+'?v=tidal22-20261211-v1' : map.image;
+    viewerImage.src = layers ? map.cleanImage+'?v=tidal22-egg-layers-v2' : map.image;
     if (!layers) {
       markerStatus.textContent = '標記圖層尚未載入，目前顯示完整地圖。';
       return;
@@ -163,7 +163,7 @@
   }
   async function loadMarkerLayers() {
     try {
-      const response = await fetch('web-marker-layers.json?v=tidal22-20261211-v1');
+      const response = await fetch('web-marker-layers.json?v=tidal22-egg-layers-v2');
       if (!response.ok) throw new Error('標記資料載入失敗');
       const data = await response.json();
       if (!Array.isArray(data.maps) || !data.maps.length) throw new Error('標記資料不完整');
@@ -301,10 +301,10 @@
   for(const radio of document.querySelectorAll('[name=tideType]'))radio.addEventListener('change',()=>{tideType=radio.value;chooseDoor('all');});
   async function loadMaps() {
     try {
-      const response = await fetch('web-maps.json?v=tidal22-20261211-v1');
+      const response = await fetch('web-maps.json?v=tidal22-egg-layers-v2');
       if (!response.ok) throw new Error('地圖資料載入失敗');
       const data = await response.json(); maps = data.maps;
-      for(const map of maps)map.image += "?v=tidal22-20261211-v1";
+      for(const map of maps)map.image += "?v=tidal22-egg-layers-v2";
       if (!Array.isArray(maps) || maps.length < 42) throw new Error('地圖資料不完整');
       renderGallery(document.querySelector('#galleryFilters [aria-pressed="true"]').dataset.difficulty);
       syncControls();renderDoorChoices();
