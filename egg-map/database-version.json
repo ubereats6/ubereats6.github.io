@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "5c59aafc8a955383eb4290a1",
+  "version": "e860373b42dde4e30b50f045",
   "files": [
     {
       "path": "maps.json",
@@ -15,7 +15,7 @@
     {
       "path": "marker-layers.json",
       "bytes": 263881,
-      "sha256": "e476a6017212bcdebfbde684c754c3e462ba3b4471ee1c5dc789fd0e512b964f"
+      "sha256": "e8a9ebbdb2110e9a421e716a5e863b330b8c81c8b2ab8d60cf1ea6d34ce19fc5"
     },
     {
       "path": "maps/easy/53.webp",
@@ -268,61 +268,6 @@
       "sha256": "9eb96577d082e0524fd11220d2518c47a393d9bc6705c64c7b6636d45f15cd04"
     },
     {
-      "path": "marker-icons/challenge-1b6bc7fc3809.webp",
-      "bytes": 8152,
-      "sha256": "3ed78d9cef039e57ce1b757363b73f10e8f8987ac9deca871aa74327237ff199"
-    },
-    {
-      "path": "marker-icons/chest-ab5186075943.webp",
-      "bytes": 6046,
-      "sha256": "cac3a2763b05a7071068f0406c0f200340a068cdd0909f33b97611668f88bb9e"
-    },
-    {
-      "path": "marker-icons/egg-5538f957ad6a.webp",
-      "bytes": 8460,
-      "sha256": "e432e2a6c4fea91684e97c746230321450a010aa4ef4d5ca43eb89dd86a61603"
-    },
-    {
-      "path": "marker-icons/egg-685295943851.webp",
-      "bytes": 20062,
-      "sha256": "68529594385124bad02e760cbc87890f4b8838a3a8726cb9ef7c9a2806a69d35"
-    },
-    {
-      "path": "marker-icons/key-1e8acf2f9748.webp",
-      "bytes": 3050,
-      "sha256": "2dd54cf2f9d58fac301f9f2f55d7227db7ccd8c1b3256b37f8abac0212fbedd2"
-    },
-    {
-      "path": "marker-icons/key-a39191ef8700.webp",
-      "bytes": 2962,
-      "sha256": "521037b5147fe6f9c102ef1590776fd22f85709d91bd76922283d715ac15ccbc"
-    },
-    {
-      "path": "marker-icons/key-d56331c22188.webp",
-      "bytes": 2980,
-      "sha256": "fbad3659add89e376b394b769fce8fc55ca2f66102babd00218f5bf133d9e1e3"
-    },
-    {
-      "path": "marker-icons/main-2abed6d7020e.webp",
-      "bytes": 7752,
-      "sha256": "80e6cbcb3fd4a0c31762ba6a0e38480b02495695e58242266bb0f86b6200b17f"
-    },
-    {
-      "path": "marker-icons/main-2d4462552f65.webp",
-      "bytes": 22260,
-      "sha256": "2d4462552f65b34776fc613ea430a696674d2dca91763fffbeabb1cfb87a9db7"
-    },
-    {
-      "path": "marker-icons/side-1749d9c68c7a.webp",
-      "bytes": 20158,
-      "sha256": "1749d9c68c7a9247de8b00ca2136585caf8a879d994fc8770cfbe26527abdd9b"
-    },
-    {
-      "path": "marker-icons/side-42ab14750ad6.webp",
-      "bytes": 7280,
-      "sha256": "7861eafb8f2be42c5cba3afcc62b6870773f002d68f96b0be1f54d824711747a"
-    },
-    {
       "path": "maps/nightmare/71.webp",
       "bytes": 415406,
       "sha256": "7ad0ef08ca9afb0573fefd1cecaadbd162395af1437a180ad9c185ebb14c77e3"
@@ -394,8 +339,8 @@
     },
     {
       "path": "maps/nightmare/78.webp",
-      "bytes": 352990,
-      "sha256": "701df2e9a58a7b7a9eb6df78a45fce8bb8053c215b6e6fabbe5954d7127ee1ea"
+      "bytes": 351918,
+      "sha256": "ff40e35dbb0523f0f692dc1ebadc3ff60edd4037310881405d9f8f64f01ed80b"
     },
     {
       "path": "clean-maps/nightmare/78.webp",
@@ -421,6 +366,46 @@
       "path": "clean-maps/nightmare/80.webp",
       "bytes": 392890,
       "sha256": "783245fa1e85310574cb8562d4f6428ab7290c64a52bb6abe26e77732d4d39e9"
+    },
+    {
+      "path": "marker-icons/challenge-1b6bc7fc3809.webp",
+      "bytes": 8152,
+      "sha256": "3ed78d9cef039e57ce1b757363b73f10e8f8987ac9deca871aa74327237ff199"
+    },
+    {
+      "path": "marker-icons/chest-ab5186075943.webp",
+      "bytes": 6046,
+      "sha256": "cac3a2763b05a7071068f0406c0f200340a068cdd0909f33b97611668f88bb9e"
+    },
+    {
+      "path": "marker-icons/egg-685295943851.webp",
+      "bytes": 20062,
+      "sha256": "68529594385124bad02e760cbc87890f4b8838a3a8726cb9ef7c9a2806a69d35"
+    },
+    {
+      "path": "marker-icons/key-1e8acf2f9748.webp",
+      "bytes": 3050,
+      "sha256": "2dd54cf2f9d58fac301f9f2f55d7227db7ccd8c1b3256b37f8abac0212fbedd2"
+    },
+    {
+      "path": "marker-icons/key-a39191ef8700.webp",
+      "bytes": 2962,
+      "sha256": "521037b5147fe6f9c102ef1590776fd22f85709d91bd76922283d715ac15ccbc"
+    },
+    {
+      "path": "marker-icons/key-d56331c22188.webp",
+      "bytes": 2980,
+      "sha256": "fbad3659add89e376b394b769fce8fc55ca2f66102babd00218f5bf133d9e1e3"
+    },
+    {
+      "path": "marker-icons/main-2d4462552f65.webp",
+      "bytes": 22260,
+      "sha256": "2d4462552f65b34776fc613ea430a696674d2dca91763fffbeabb1cfb87a9db7"
+    },
+    {
+      "path": "marker-icons/side-1749d9c68c7a.webp",
+      "bytes": 20158,
+      "sha256": "1749d9c68c7a9247de8b00ca2136585caf8a879d994fc8770cfbe26527abdd9b"
     }
   ]
 }
