@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "9dba053336093ad005c58544",
+  "version": "fb9fbdab19f3e6f1dd57452c",
   "files": [
     {
       "path": "maps.json",
@@ -14,8 +14,8 @@
     },
     {
       "path": "marker-layers.json",
-      "bytes": 265497,
-      "sha256": "451f00ceec684f42efbaa4d35e7e9d7f92124867a9e3299cb883b32db91b2eb8"
+      "bytes": 266307,
+      "sha256": "4e211a0bd4060beda2087f2af99250a81ff1b40f48665d4dcfcbb958d53dbe05"
     },
     {
       "path": "maps/easy/53.webp",
@@ -269,8 +269,8 @@
     },
     {
       "path": "maps/nightmare/71.webp",
-      "bytes": 415406,
-      "sha256": "7ad0ef08ca9afb0573fefd1cecaadbd162395af1437a180ad9c185ebb14c77e3"
+      "bytes": 415592,
+      "sha256": "f3a8d1a2ce66e8f7aff1ee4fb34af914a88750611846ad38b488847f6be6dbb6"
     },
     {
       "path": "clean-maps/nightmare/71.webp",
