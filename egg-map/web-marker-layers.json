@@ -17367,6 +17367,48 @@
           ]
         },
         {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "鑰匙"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "519.5",
+                "y": "139.5",
+                "width": "41",
+                "height": "41",
+                "href": "marker-icons/key-1e8acf2f9748.webp"
+              },
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "鑰匙"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "233.5",
+                "y": "466.5",
+                "width": "41",
+                "height": "41",
+                "href": "marker-icons/key-1e8acf2f9748.webp"
+              },
+              "text": ""
+            }
+          ]
+        },
+        {
           "type": "challenge",
           "elements": [
             {
