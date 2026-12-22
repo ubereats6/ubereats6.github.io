@@ -15540,6 +15540,48 @@
           ]
         },
         {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "鑰匙"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "539.5",
+                "y": "463.5",
+                "width": "41",
+                "height": "41",
+                "href": "marker-icons/key-1e8acf2f9748.webp"
+              },
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "鑰匙"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "392.5",
+                "y": "891.5",
+                "width": "41",
+                "height": "41",
+                "href": "marker-icons/key-1e8acf2f9748.webp"
+              },
+              "text": ""
+            }
+          ]
+        },
+        {
           "type": "challenge",
           "elements": [
             {
