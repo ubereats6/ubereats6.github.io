@@ -114,12 +114,15 @@
     markerOverlay.replaceChildren();
     syncSizes(layers);
     for (const control of markerControls) control.disabled = !layers;
-    viewerImage.src = layers ? map.cleanImage+'?v=tidal22-egg-layers-v2' : map.image;
+    viewerImage.src = layers ? map.cleanImage+'?v=tidal22-key-possible-v1' : map.image;
     if (!layers) {
       markerStatus.textContent = '標記圖層尚未載入，目前顯示完整地圖。';
       return;
     }
-    markerStatus.textContent = '蛋固定顯示；勾選其他標記即可開啟或關閉。';
+    const hasPossibleKeys = layers.groups.some(g => g.type === 'key' && g.spawn === 'possible');
+    markerStatus.textContent = hasPossibleKeys
+      ? '實線鑰匙＝固定出現；虛線問號鑰匙＝可能出現的已知位置，並非每場都會出現。蛋固定顯示；其他標記可勾選開關。'
+      : '蛋固定顯示；勾選其他標記即可開啟或關閉。';
     markerOverlay.setAttribute('viewBox', `0 0 ${layers.width} ${layers.height}`);
     const svgNS = 'http://www.w3.org/2000/svg';
     for (const layer of layers.groups) {
@@ -163,7 +166,7 @@
   }
   async function loadMarkerLayers() {
     try {
-      const response = await fetch('web-marker-layers.json?v=tidal22-egg-layers-v2');
+      const response = await fetch('web-marker-layers.json?v=tidal22-key-possible-v1');
       if (!response.ok) throw new Error('標記資料載入失敗');
       const data = await response.json();
       if (!Array.isArray(data.maps) || !data.maps.length) throw new Error('標記資料不完整');
@@ -301,10 +304,10 @@
   for(const radio of document.querySelectorAll('[name=tideType]'))radio.addEventListener('change',()=>{tideType=radio.value;chooseDoor('all');});
   async function loadMaps() {
     try {
-      const response = await fetch('web-maps.json?v=tidal22-egg-layers-v2');
+      const response = await fetch('web-maps.json?v=tidal22-key-possible-v1');
       if (!response.ok) throw new Error('地圖資料載入失敗');
       const data = await response.json(); maps = data.maps;
-      for(const map of maps)map.image += "?v=tidal22-egg-layers-v2";
+      for(const map of maps)map.image += "?v=tidal22-key-possible-v1";
       if (!Array.isArray(maps) || maps.length < 42) throw new Error('地圖資料不完整');
       renderGallery(document.querySelector('#galleryFilters [aria-pressed="true"]').dataset.difficulty);
       syncControls();renderDoorChoices();

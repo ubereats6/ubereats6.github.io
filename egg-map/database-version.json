@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "867adaf4f1ff328e07406ac6",
+  "version": "0769e19d115dab846a3bb67f",
   "files": [
     {
       "path": "maps.json",
@@ -14,8 +14,8 @@
     },
     {
       "path": "marker-layers.json",
-      "bytes": 268327,
-      "sha256": "cbdb4b8c3a1c3ef646df1e2b7263a01cdaa3edfe622379a0171b7e600764fd8c"
+      "bytes": 268825,
+      "sha256": "eb20e51885f90bf00136c975e9bb16a720b9a851d8c1a633e1edd9ebdd96a3ff"
     },
     {
       "path": "maps/easy/53.webp",
@@ -329,8 +329,8 @@
     },
     {
       "path": "maps/nightmare/77.webp",
-      "bytes": 407606,
-      "sha256": "bab8938f44c979bbf4ebee0d09f5bd3332aa39b9fadcec757d8a64970a92f73d"
+      "bytes": 409854,
+      "sha256": "bb89c715aa735dcaace4dfc5bdf1a2e12b926aea078f20bf10b84eabcec3f754"
     },
     {
       "path": "clean-maps/nightmare/77.webp",
@@ -386,6 +386,11 @@
       "path": "marker-icons/key-1e8acf2f9748.webp",
       "bytes": 3050,
       "sha256": "2dd54cf2f9d58fac301f9f2f55d7227db7ccd8c1b3256b37f8abac0212fbedd2"
+    },
+    {
+      "path": "marker-icons/key-1f5fbde3c081.webp",
+      "bytes": 6014,
+      "sha256": "1f5fbde3c081239fd00db1e093ba01e7b5df87d8b13dd3404ad7983946955c3c"
     },
     {
       "path": "marker-icons/key-a39191ef8700.webp",
