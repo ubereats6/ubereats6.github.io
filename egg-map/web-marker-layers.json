@@ -13697,7 +13697,7 @@
             {
               "tag": "title",
               "attrs": {},
-              "text": "鑰匙"
+              "text": "固定鑰匙"
             },
             {
               "tag": "image",
@@ -13710,7 +13710,8 @@
               },
               "text": ""
             }
-          ]
+          ],
+          "spawn": "fixed"
         },
         {
           "type": "key",
@@ -13718,7 +13719,7 @@
             {
               "tag": "title",
               "attrs": {},
-              "text": "鑰匙"
+              "text": "固定鑰匙"
             },
             {
               "tag": "image",
@@ -13731,7 +13732,8 @@
               },
               "text": ""
             }
-          ]
+          ],
+          "spawn": "fixed"
         },
         {
           "type": "key",
@@ -13739,7 +13741,7 @@
             {
               "tag": "title",
               "attrs": {},
-              "text": "鑰匙"
+              "text": "固定鑰匙"
             },
             {
               "tag": "image",
@@ -13752,7 +13754,8 @@
               },
               "text": ""
             }
-          ]
+          ],
+          "spawn": "fixed"
         },
         {
           "type": "key",
@@ -13760,7 +13763,7 @@
             {
               "tag": "title",
               "attrs": {},
-              "text": "鑰匙"
+              "text": "可能出現的鑰匙（非每場必定出現）"
             },
             {
               "tag": "image",
@@ -13769,11 +13772,12 @@
                 "y": "191.0",
                 "width": "43",
                 "height": "43",
-                "href": "marker-icons/key-1e8acf2f9748.webp"
+                "href": "marker-icons/key-1f5fbde3c081.webp"
               },
               "text": ""
             }
-          ]
+          ],
+          "spawn": "possible"
         },
         {
           "type": "key",
@@ -13781,7 +13785,7 @@
             {
               "tag": "title",
               "attrs": {},
-              "text": "鑰匙"
+              "text": "可能出現的鑰匙（非每場必定出現）"
             },
             {
               "tag": "image",
@@ -13790,11 +13794,12 @@
                 "y": "569.0",
                 "width": "43",
                 "height": "43",
-                "href": "marker-icons/key-1e8acf2f9748.webp"
+                "href": "marker-icons/key-1f5fbde3c081.webp"
               },
               "text": ""
             }
-          ]
+          ],
+          "spawn": "possible"
         },
         {
           "type": "challenge",
