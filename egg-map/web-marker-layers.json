@@ -15806,6 +15806,28 @@
             }
           ],
           "spawn": "possible"
+        },
+        {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "可能出現的鑰匙（非每場必定出現）"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "690.0",
+                "y": "527.0",
+                "width": "41",
+                "height": "41",
+                "href": "marker-icons/key-1f5fbde3c081.webp"
+              },
+              "text": ""
+            }
+          ],
+          "spawn": "possible"
         }
       ]
     },
