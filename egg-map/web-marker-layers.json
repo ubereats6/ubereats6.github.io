@@ -18228,8 +18228,8 @@
             {
               "tag": "image",
               "attrs": {
-                "x": "545.0",
-                "y": "907.0",
+                "x": "291.0",
+                "y": "209.0",
                 "width": "38",
                 "height": "38",
                 "href": "marker-icons/main-2d4462552f65.webp"
@@ -18249,8 +18249,8 @@
             {
               "tag": "image",
               "attrs": {
-                "x": "291.0",
-                "y": "209.0",
+                "x": "545.0",
+                "y": "907.0",
                 "width": "38",
                 "height": "38",
                 "href": "marker-icons/side-1749d9c68c7a.webp"
@@ -18384,6 +18384,28 @@
               "text": ""
             }
           ]
+        },
+        {
+          "type": "key",
+          "elements": [
+            {
+              "tag": "title",
+              "attrs": {},
+              "text": "可能出現的鑰匙（非每場必定出現）"
+            },
+            {
+              "tag": "image",
+              "attrs": {
+                "x": "746.0",
+                "y": "282.0",
+                "width": "38",
+                "height": "38",
+                "href": "marker-icons/key-1f5fbde3c081.webp"
+              },
+              "text": ""
+            }
+          ],
+          "spawn": "possible"
         }
       ]
     },
